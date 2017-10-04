@@ -1,5 +1,8 @@
 # TODO List for the experiments
 
+The full list can be found [here](https://wiki.fd.io/view/VPP/How_To_Optimize_Performance_(System_Tuning)).
+The current list is actually sufficient for our experiments.
+
 -------------
 
 
