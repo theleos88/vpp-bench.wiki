@@ -19,14 +19,14 @@ cat /sys/class/pci_bus/0000:84/device/numa_nodes
  1
 ```
 
-**Set CPU in performance mode**
+**2. Set CPU in performance mode**
 - *Warning:* This activates turbo boost. Remember to change
 
 ```
 sudo cpupower frequency-set -g performance
 ```
 
-**deactivate turbo boost**
+**3. Deactivate turbo boost**
 
 ```
 echo 1 | sudo tee  /sys/devices/system/cpu/intel_pstate/no_turbo
