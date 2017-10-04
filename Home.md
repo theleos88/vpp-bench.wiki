@@ -9,6 +9,8 @@ The current list is actually sufficient for our experiments.
 **1. Check NUMA nodes matching: CPU -> NUMA node <- Line card**
 * To check CPU: ```lscpu | grep NUMA```
 * To check LINE CARD: ```cat /sys/class/pci_bus/$PCI_PREFIX/device/numa_node```
+* Graphical tool: ```lstopo```
+
 
 Sample output:
 
