@@ -1,4 +1,4 @@
-#Example: Sample Plugin
+# Example: Sample Plugin
 
 `cd $VPP_ROOT/src/examples/sample-plugin/`
 
@@ -14,7 +14,7 @@ To disable the sample plugin
 
 `sample macswap <interface name> disable`
 
-#Edit an existing plugin
+# Edit an existing plugin
 
 
 
