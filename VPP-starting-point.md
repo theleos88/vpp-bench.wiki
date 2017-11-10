@@ -38,9 +38,19 @@ sudo killall vpp_main
 Now you can enter in the VPP-CLI and try if it is working:
 ```
 sudo $SFLAG $BINS/vppctl -p vpp123
+    _______    _        _   _____  ___ 
+ __/ __/ _ \  (_)__    | | / / _ \/ _ \
+ _/ _// // / / / _ \   | |/ / ___/ ___/
+ /_/ /____(_)_/\___/   |___/_/  /_/   
 
+vpp123# 
+vpp123# show int
+              Name               Idx       State          Counter          Count     
+TenGigabitEthernet84/0/0          1        down      
+TenGigabitEthernet84/0/1          2        down      
+local0                            0        down      
 
-
+vpp123# show ?
 ```
 if it doesn't show anything then VPP is not working
 
@@ -48,3 +58,5 @@ if it doesn't show anything then VPP is not working
 
 
 # VAT: vpp_api_test
+
+```
