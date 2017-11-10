@@ -58,5 +58,21 @@ if it doesn't show anything then VPP is not working
 
 
 # VAT: vpp_api_test
-
 ```
+export VPP_PLUGIN_PATH=$VPP_ROOT/build-root/install-vpp-native/vpp/lib64/vpp_api_test_plugins
+sudo $SFLAG $BINS/vpp_api_test chroot prefix vpp123 plugin_path $VPP_PLUGIN_PATH
+vat#
+vat# help
+```
+vat# exec show int
+              Name               Idx       State          Counter          Count     
+TenGigabitEthernet84/0/0          1        down      
+TenGigabitEthernet84/0/1          2        down      
+local0                            0        down      
+
+vat# dump_interface_table
+Interface                sw_if_index    
+TenGigabitEthernet84/0/0 1              
+TenGigabitEthernet84/0/1 2              
+local0   
+
