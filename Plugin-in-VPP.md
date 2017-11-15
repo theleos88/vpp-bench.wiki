@@ -40,7 +40,7 @@ VLIB_CLI_COMMAND (sr_content_command, static) = {
     .function = macswap_enable_disable_command_fn,
 };
 ```
-* path is the string to write in the vppctl to call the function
+* path is the string to write in the vppctl
 * function is the c-function will be called
 
 
@@ -56,9 +56,11 @@ VNET_FEATURE_INIT (sample, static) =
 * arc_name is the previous node
 * runs_before is the next node. It could be more than one with the syntax `{ , }`
 
-device-input is dpdk
+_device-input is dpdk_
 
 # Edit an existing plugin
+If you want to apply some changes inside an existing plugin, like Acl-Plugin. You should look a different directory: `cd $VPP_ROOT/src/plugin/acl/`
 
+After you made changes, in order to compile the plugin you should just run `make buil-release` in `$VPP_ROOT`
 
 
