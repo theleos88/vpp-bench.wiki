@@ -132,6 +132,13 @@ Pktgen> start 1
 Pktgen> stop 1
 ```
 
+### issues
+```
+#pkt-gen error
+echo 60 | sudo tee /sys/kernel/mm/hugepages/hugepages-1048576kB/nr_hugepages
+sudo rm /dev/hugepages/*
+```
+
 
 # VAT: vpp_api_test
 ```
