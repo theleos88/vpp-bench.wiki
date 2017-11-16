@@ -58,6 +58,11 @@ VNET_FEATURE_INIT (sample, static) =
 
 _device-input is dpdk_
 
+```
+#show vpp graph
+sudo $SFLAG $BINS/vppctl -p vpp1 show vlib graph
+```
+
 # Edit an existing plugin
 If you want to apply some changes inside an existing plugin, like Acl-Plugin. You should look a different directory: `cd $VPP_ROOT/src/plugin/acl/`
 
