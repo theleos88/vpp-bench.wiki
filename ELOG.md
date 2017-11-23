@@ -1,18 +1,18 @@
-max 20 bytes of data
-max 131k saved events
+
+* it supports max **20 bytes** of data
+* it can memorize max **131k** events (otherwise it will be overwritten)
 
 ## Code
+Requirements:
 ```
 #include <vppinfra/elog.h>  
 #include "generic/rte_cycles.h" //for rdtsc()
 ```
-you can define a personal elog-structure:
+Then, you can define a personal elog-structure. A typical event definition and a related log entry creation sequence looks like this:
 ```
   clk = rte_rdtsc();
 
 /*Log event*/
-// Replace and/or change with u32 Vector Size inside the stuct. Also change the %ll
-
   ELOG_TYPE_DECLARE (e) = {
     .format = "Vector size: %d Clock cycles = %ld",
     .format_args = "i4i8",
@@ -25,21 +25,31 @@ you can define a personal elog-structure:
 /*End of Log event*/
 ```
 
-## Print log
+**ELOG_TYPE_DECLARE**: 
+
+* format describes how data should be formatted **(offline, not at runtime)**
+
+* format_args describes variables (e.g. i4i8: 32bits integer value; 64bits integer value)
+
+
+## Print Elog
 ```
     _______    _        _   _____  ___ 
  __/ __/ _ \  (_)__    | | / / _ \/ _ \
  _/ _// // / / / _ \   | |/ / ___/ ___/
  /_/ /____(_)_/\___/   |___/_/  /_/   
 
-vpp2653# show event-logger
+vpp123# show event-logger
 9790 of 131072 events in buffer, logger running
       43.867726804: Vector size: 3 Clock cycles = 740847498821632
       43.868266283: Vector size: 60 Clock cycles = 5357662464114688
       43.868864061: Vector size: 63 Clock cycles = 6478752007585792
 
 ```
-
+```
+show event-logger [all] [<nnn>] # display the event log
+                                # by default, the last 250 entries
+```
 ```
     _______    _        _   _____  ___ 
  __/ __/ _ \  (_)__    | | / / _ \/ _ \
@@ -62,10 +72,10 @@ vpp2653# event-logger ?
  _/ _// // / / / _ \   | |/ / ___/ ___/
  /_/ /____(_)_/\___/   |___/_/  /_/   
 
-vpp2653# event-logger save xc
+vpp123# event-logger save xc
 ```
 you can find the elog_file in: `/tmp/xc`
-you need to parse! (a simple python example)
+you need to parse it! (a simple python example)
 ```
 import io
 import binascii
@@ -133,3 +143,4 @@ if __name__ == '__main__':
 
         mm.close()
 ```
+[Reference](https://wiki.fd.io/view/VPP/elog)
