@@ -1,3 +1,6 @@
+max 20 bytes of data
+max 131k saved events
+
 ## Code
 ```
 #include <vppinfra/elog.h>  
