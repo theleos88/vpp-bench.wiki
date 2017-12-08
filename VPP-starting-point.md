@@ -1,7 +1,7 @@
 ## Downloading & Installing
 The following steps explain how to clone and to compile VPP-1704:
 
-```
+```bash
 #original code
 git clone https://gerrit.fd.io/r/vpp
 cd vpp
@@ -29,7 +29,7 @@ make build-release
 
 # First Experiment
 To run vpp:
-```
+```bash
 cd $CONFIG_DIR
 source config.sh
 sudo killall vpp_main
@@ -133,7 +133,7 @@ Pktgen> stop 1
 ```
 
 ### issues
-```
+```bash
 #pkt-gen error
 echo 60 | sudo tee /sys/kernel/mm/hugepages/hugepages-1048576kB/nr_hugepages
 sudo rm /dev/hugepages/*
@@ -141,7 +141,7 @@ sudo rm /dev/hugepages/*
 
 
 # VAT: vpp_api_test
-```
+```bash
 export VPP_PLUGIN_PATH=$VPP_ROOT/build-root/install-vpp-native/vpp/lib64/vpp_api_test_plugins
 sudo $SFLAG $BINS/vpp_api_test chroot prefix vpp123 plugin_path $VPP_PLUGIN_PATH
 vat#
