@@ -4,12 +4,12 @@
 
 ## Code
 Requirements:
-```
+```c
 #include <vppinfra/elog.h>  
 #include "generic/rte_cycles.h" //for rdtsc()
 ```
 Then, you can define a personal elog-structure. A typical event definition and a related log entry creation sequence looks like this:
-```
+```c
   clk = rte_rdtsc();
 
 /*Log event*/
@@ -76,7 +76,7 @@ vpp123# event-logger save xc
 ```
 you can find the elog_file in: `/tmp/xc`
 you need to parse it! (a simple python example)
-```
+```python
 import io
 import binascii
 import os
