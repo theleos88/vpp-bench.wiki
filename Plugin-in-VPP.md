@@ -4,7 +4,7 @@
 
 ## Compile
 In sample-plugins directory:
-```
+```bash
 libtoolize
 aclocal
 autoconf
@@ -32,7 +32,7 @@ To disable the sample plugin
 
 ## Note
 In order to create cli command:
-```
+```c
 VLIB_CLI_COMMAND (sr_content_command, static) = {
     .path = "sample v-macswap",
     .short_help =
@@ -45,7 +45,7 @@ VLIB_CLI_COMMAND (sr_content_command, static) = {
 
 
 Instead, in order to link the plugin inside the Forwarding Graph:
-```
+```c
 VNET_FEATURE_INIT (sample, static) =
 {
   .arc_name = "device-input",
@@ -58,7 +58,7 @@ VNET_FEATURE_INIT (sample, static) =
 
 _device-input is dpdk_
 
-```
+```bash
 #show vpp graph
 sudo $SFLAG $BINS/vppctl -p vpp1 show vlib graph
 ```
