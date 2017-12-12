@@ -31,6 +31,10 @@ Then, you can define a personal elog-structure. A typical event definition and a
 
 * format_args describes variables (e.g. i4i8: 32bits integer value; 64bits integer value)
 
+if you don't have vm (vlib_main_t) in your function, you can add this line:
+```c
+vlib_main_t *vm = &vlib_global_main;
+```
 
 ## Print Elog
 ```
