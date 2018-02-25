@@ -1,3 +1,13 @@
+2. Set CPU in performance mode
+
+Warning: This activates turbo boost. Remember to change
+sudo cpupower frequency-set -g performance
+
+3. Deactivate turbo boost
+
+echo 1 | sudo tee  /sys/devices/system/cpu/intel_pstate/no_turbo
+----
+
 Points to note:
 1) sda2 - ext4 format - bios_grub flag
 in the beginning
