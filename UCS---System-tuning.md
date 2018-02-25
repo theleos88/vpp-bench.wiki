@@ -28,7 +28,9 @@ Core and Numa socket
 
 ----
 
-# isocpus, tickless, turbo bust
+# isocpus, tickless, turbo boost
+
+GRUB_CMDLINE_LINUX_DEFAULT="quiet splash isolcpus=9,10,21,22,33,34,45,46 hugepagesz=1GB hugepages=64 default_hugepagesz=1GB"
 
 different option, explain why should not activate
 
