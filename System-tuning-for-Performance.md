@@ -1,6 +1,6 @@
 # Cisco UCS Cpu Layout 
 
-* Cpu information can be found in **_/proc/cpuinfo_**
+* Cpu information can be found in `/proc/cpuinfo`
 
 * An easier way to check the cpu layout:
 
