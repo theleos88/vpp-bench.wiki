@@ -70,14 +70,18 @@ Two steps for the above changes to take effect
 ```
 bash:$update-grub
 bash:$sudo reboot
+```
 
 Warning: Be careful with update-grub command. If grub is not successfully updated on the boot partition, there can be a grub rescue error while rebooting. Check the boot partition where the grub file needs to be updated.
 
-```
+
 ## Set Cpu in performance mode
 ```
 bash:$ sudo cpupower frequency-set -g performance
 ```
+
+Warning: This activates turbo boost. Remember to change
+
 ## Deactivate turbo boost
 ```
 bash:$ echo 1 | sudo tee  /sys/devices/system/cpu/intel_pstate/no_turbo
