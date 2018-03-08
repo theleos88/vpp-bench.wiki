@@ -1,3 +1,5 @@
+[FD.io performance report (official baseline)](https://docs.fd.io/csit/rls1704/report/vpp_performance_tests/packet_throughput_graphs/l2.html)
+
 # TODO List for the experiments
 
 The full list can be found [here](https://wiki.fd.io/view/VPP/How_To_Optimize_Performance_(System_Tuning)).
