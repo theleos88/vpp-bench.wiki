@@ -28,55 +28,67 @@ sockets = [0,1]
 |Core 13 |[11, 35]   |     [23, 47]|
 
 # Network Interfaces
+
+* Our UCS server has two dual port intel x520 network adapters.
+
+* 4 pci interfaces that can be bound to dpdk. 
+
+* It is important to have an idea about the NUMA nodes and pci interface connection before launching VPP.
+
+* In our architecture, 2 pci interfaces are connected to Socket 0 of cpu and 2 pci interfaces are connected to Socket 1.
+
+|Pci Address |NUMA Node|
+|------------|---------|
+|0000:0b:00.0|    0    |
+|0000:0b:00.1|    0    |
+|0000:84:00.0|    1    |
+|0000:84:00.1|    1    |
+
+# System Tuning
+
+## Isolation of cpu cores
+
+* Cpu cores can be isolated completely from any threads (kernel threads also) being scheduled on the specified cores.
+
+* Cpu cores can be isolated by adding isolcpus to GRUB_CMDLINE_LINUX_DEFAULT in the default grub file (/etc/default/grub) and specifying the lcores id of all the lcores we would like to isolate.
+
+  * Example : GRUB_CMDLINE_LINUX_DEFAULT="quiet splash _**isolcpus=9,10,21,22,33,34,45,46**_ hugepagesz=1GB hugepages=64 default_hugepagesz=1GB"
+  * In this example four physical cores two from each NUMA Node ( core 11 and core 12) with lcores 9,10,21,22,33,34,45,46 are isolated. 
+
+## Hugepages
+
+* It is suggested to set hugepages size to 1G which will drastically reduce the initialization times for dpdk applications.
+
+* Hugepages default size can be changed by adding "default_hugepagesz" in the grub file.
+  * Example : GRUB_CMDLINE_LINUX_DEFAULT="quiet splash isolcpus=9,10,21,22,33,34,45,46 _**hugepagesz=1GB hugepages=64 default_hugepagesz=1GB**_"
+  * In this example, the hugepage size is set to 1G and 60 hugepages are initialized after booting the system.
+
+## Grub Update
+
+Two steps for the above changes to take effect
 ```
-Our UCS server has 2 Network  
-
-# Set CPU in performance mode
-
-Warning: This activates turbo boost.
+bash:$update-grub
+bash:$sudo reboot
 
 ```
-#Set CPU in performance mode
-sudo cpupower frequency-set -g performance
-
-sleep 2
-#Deactivate turbo boost!
-echo 1 | sudo tee  /sys/devices/system/cpu/intel_pstate/no_turbo
-
-sleep 2
-
-#Cleaning?
-echo 60 | sudo tee /sys/kernel/mm/hugepages/hugepages-1048576kB/nr_hugepages
-sudo rm /dev/hugepages/*
-
-sleep 2
+## Set Cpu in performance mode
+```
+bash:$ sudo cpupower frequency-set -g performance
+```
+## Deactivate turbo boost
+```
+bash:$ echo 1 | sudo tee  /sys/devices/system/cpu/intel_pstate/no_turbo
 ```
 
-----
-# core pairing
+## VPP configuration
 
-NIC binding
+* The best performance is achieved under the following cases:
+  * running vpp on lcores which are isolated
+  * lcores should be selected in a way that they are on the same NUMA node as that of the network interfaces.
+  * This makes the i/o faster and less number of clock cycles are spent in i/o compared to the case where cpu cores on which vpp runs and network interfaces are on different NUMA nodes.
 
-Core and Numa socket
-
-----
-
-# isocpus, tickless, turbo boost
-
-GRUB_CMDLINE_LINUX_DEFAULT="quiet splash isolcpus=9,10,21,22,33,34,45,46 hugepagesz=1GB hugepages=64 default_hugepagesz=1GB"
-
-different option, explain why should not activate
-
-----
-
-# reboot issue
-
-Points to note:
-1) sda2 - ext4 format - bios_grub flag
-in the beginning
-2)sda1 , our ubuntu filesystem.
-3) grub should be installed on sda and not sda2 or sda1.
-4) Kernel version. Apparently we should either stick to 4.8 version of kernel or update vpp (hoping that dpdk version is new )
-17.02 has compilation errors with kernel versions > 4.8 due to some function name changes
-
-Finally, if we make any changes in grub file, please run update-grub command only. Not update-grub2. (Although i have no idea what is the difference)
+Sample vpp configuration for cpu and dpdk interfaces : 
+```
+cpu { main-core 21 corelist-workers 22 } 
+dpdk { dev 0000:84:00.0 {num-rx-queues 2 num-rx-desc 2048 } dev 0000:84:00.0 {num-rx-queues 2 num-rx-desc 2048 } socket-mem 8192,8192 }
+```
