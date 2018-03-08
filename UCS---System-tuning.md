@@ -1,4 +1,12 @@
-# Cisco UCS Cpu Layout
+# Cisco UCS Cpu Layout 
+
+* Cpu information can be found in **_/proc/cpuinfo_**
+
+* An easier way to check the cpu layout:
+
+  * RTE_SDK="/path/to/dpdk/"
+
+  * Run the python script $RTE_SDK/cpu_layout.py which displays a similar output as below.
 
 cores = [0,1,2,3,4,5,8,9,10,11,12,13] 
 
@@ -18,6 +26,7 @@ sockets = [0,1]
 |Core 11 |[9, 33]    |     [21, 45]|
 |Core 12 |[10, 34]    |    [22, 46]|
 |Core 13 |[11, 35]   |     [23, 47]|
+
 
 
 # Set CPU in performance mode
