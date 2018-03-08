@@ -62,10 +62,8 @@ sockets = [0,1]
 * Hugepages default size can be changed by adding `default_hugepagesz` in the grub file.
   * Example : `GRUB_CMDLINE_LINUX_DEFAULT="quiet splash isolcpus=9,10,21,22,33,34,45,46 hugepagesz=1GB hugepages=64 default_hugepagesz=1GB"`
   * In this example, the hugepage size is set to 1G and 60 hugepages are initialized after booting the system.
-* Cleaning up hugepapges
-```
-bash:$sudo rm /dev/hugepages/*
-```
+* Cleaning up hugepapges `bash:$sudo rm /dev/hugepages/*`
+
 ## Grub Update
 
 Two steps for the above changes to take effect
