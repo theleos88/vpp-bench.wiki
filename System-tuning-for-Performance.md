@@ -4,9 +4,9 @@
 
 * An easier way to check the cpu layout:
 
-  * RTE_SDK="/path/to/dpdk/"
+  * `RTE_SDK="/path/to/dpdk/"`
 
-  * Run the python script $RTE_SDK/cpu_layout.py which displays a similar output as below.
+  * Run the python script `$RTE_SDK/cpu_layout.py` which displays a similar output as below.
 
 cores = [0,1,2,3,4,5,8,9,10,11,12,13] 
 
@@ -52,15 +52,15 @@ sockets = [0,1]
 
 * Cpu cores can be isolated by adding isolcpus to `GRUB_CMDLINE_LINUX_DEFAULT` in the default grub file (/etc/default/grub) and specifying the lcores id of all the lcores we would like to isolate.
 
-  * Example : GRUB_CMDLINE_LINUX_DEFAULT="quiet splash _**isolcpus=9,10,21,22,33,34,45,46**_ hugepagesz=1GB hugepages=64 default_hugepagesz=1GB"
+  * Example : `GRUB_CMDLINE_LINUX_DEFAULT="quiet splash _**isolcpus=9,10,21,22,33,34,45,46**_ hugepagesz=1GB hugepages=64 default_hugepagesz=1GB"`
   * In this example four physical cores two from each NUMA Node ( core 11 and core 12) with lcores 9,10,21,22,33,34,45,46 are isolated. 
 
 ## Hugepages
 
 * It is suggested to set hugepages size to 1G which will drastically reduce the initialization times for dpdk applications.
 
-* Hugepages default size can be changed by adding "default_hugepagesz" in the grub file.
-  * Example : GRUB_CMDLINE_LINUX_DEFAULT="quiet splash isolcpus=9,10,21,22,33,34,45,46 _**hugepagesz=1GB hugepages=64 default_hugepagesz=1GB**_"
+* Hugepages default size can be changed by adding `default_hugepagesz` in the grub file.
+  * Example : `GRUB_CMDLINE_LINUX_DEFAULT="quiet splash isolcpus=9,10,21,22,33,34,45,46 _**hugepagesz=1GB hugepages=64 default_hugepagesz=1GB**_"`
   * In this example, the hugepage size is set to 1G and 60 hugepages are initialized after booting the system.
 * Cleaning up hugepapges
 ```
