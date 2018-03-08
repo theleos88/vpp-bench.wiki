@@ -1,3 +1,25 @@
+# Cisco UCS Cpu Layout
+
+cores = [0,1,2,3,4,5,8,9,10,11,12,13] 
+
+sockets = [0,1]
+
+|      |Socket 0|Socket 1|
+|------|--------|---------|
+|Core 0|[0, 24]   |      [12, 36]|
+|Core 1  |[1, 25]  |       [13, 37]|
+|Core 2  |[2, 26]     |    [14, 38]|
+|Core 3 | [3, 27]     |    [15, 39]|
+|Core 4  |[4, 28]   |      [16, 40]|
+|Core 5  |[5, 29]     |    [17, 41]|
+|Core 8  |[6, 30]    |     [18, 42]|
+|Core 9  |[7, 31]    |     [19, 43]|
+|Core 10 |[8, 32]    |     [20, 44]|
+|Core 11 |[9, 33]    |     [21, 45]|
+|Core 12 |[10, 34]    |    [22, 46]|
+|Core 13 |[11, 35]   |     [23, 47]|
+
+
 # Set CPU in performance mode
 
 Warning: This activates turbo boost.
