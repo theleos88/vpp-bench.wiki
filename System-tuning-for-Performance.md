@@ -50,7 +50,7 @@ sockets = [0,1]
 
 * Cpu cores can be isolated completely from any threads (kernel threads also) being scheduled on the specified cores.
 
-* Cpu cores can be isolated by adding isolcpus to GRUB_CMDLINE_LINUX_DEFAULT in the default grub file (/etc/default/grub) and specifying the lcores id of all the lcores we would like to isolate.
+* Cpu cores can be isolated by adding isolcpus to `GRUB_CMDLINE_LINUX_DEFAULT` in the default grub file (/etc/default/grub) and specifying the lcores id of all the lcores we would like to isolate.
 
   * Example : GRUB_CMDLINE_LINUX_DEFAULT="quiet splash _**isolcpus=9,10,21,22,33,34,45,46**_ hugepagesz=1GB hugepages=64 default_hugepagesz=1GB"
   * In this example four physical cores two from each NUMA Node ( core 11 and core 12) with lcores 9,10,21,22,33,34,45,46 are isolated. 
