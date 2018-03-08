@@ -52,7 +52,7 @@ sockets = [0,1]
 
 * Cpu cores can be isolated by adding isolcpus to `GRUB_CMDLINE_LINUX_DEFAULT` in the default grub file (/etc/default/grub) and specifying the lcores id of all the lcores we would like to isolate.
 
-  * Example : `GRUB_CMDLINE_LINUX_DEFAULT="quiet splash _**isolcpus=9,10,21,22,33,34,45,46**_ hugepagesz=1GB hugepages=64 default_hugepagesz=1GB"`
+  * Example : `GRUB_CMDLINE_LINUX_DEFAULT="quiet splash isolcpus=9,10,21,22,33,34,45,46 hugepagesz=1GB hugepages=64 default_hugepagesz=1GB"`
   * In this example four physical cores two from each NUMA Node ( core 11 and core 12) with lcores 9,10,21,22,33,34,45,46 are isolated. 
 
 ## Hugepages
@@ -60,7 +60,7 @@ sockets = [0,1]
 * It is suggested to set hugepages size to 1G which will drastically reduce the initialization times for dpdk applications.
 
 * Hugepages default size can be changed by adding `default_hugepagesz` in the grub file.
-  * Example : `GRUB_CMDLINE_LINUX_DEFAULT="quiet splash isolcpus=9,10,21,22,33,34,45,46 _**hugepagesz=1GB hugepages=64 default_hugepagesz=1GB**_"`
+  * Example : `GRUB_CMDLINE_LINUX_DEFAULT="quiet splash isolcpus=9,10,21,22,33,34,45,46 hugepagesz=1GB hugepages=64 default_hugepagesz=1GB"`
   * In this example, the hugepage size is set to 1G and 60 hugepages are initialized after booting the system.
 * Cleaning up hugepapges
 ```
