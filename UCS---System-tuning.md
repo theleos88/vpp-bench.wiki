@@ -27,7 +27,9 @@ sockets = [0,1]
 |Core 12 |[10, 34]    |    [22, 46]|
 |Core 13 |[11, 35]   |     [23, 47]|
 
-
+# Network Interfaces
+```
+Our UCS server has 2 Network  
 
 # Set CPU in performance mode
 
