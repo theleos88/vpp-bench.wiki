@@ -63,6 +63,8 @@ sockets = [0,1]
   * Example : `GRUB_CMDLINE_LINUX_DEFAULT="quiet splash isolcpus=9,10,21,22,33,34,45,46 hugepagesz=1GB hugepages=64 default_hugepagesz=1GB"`
   * In this example, the hugepage size is set to 1G and 60 hugepages are initialized after booting the system.
 * Cleaning up hugepapges `bash:$sudo rm /dev/hugepages/*`
+* Number of hugepages can be updated in runtime with the command below \
+`echo X | sudo tee /sys/kernel/mm/hugepages/hugepages-1048576kB/nr_hugepages`
 
 ## Grub Update
 
