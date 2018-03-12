@@ -1,4 +1,7 @@
-[FD.io performance report (official baseline)](https://docs.fd.io/csit/rls1704/report/vpp_performance_tests/packet_throughput_graphs/l2.html)
+[FD.io performance report (graphs - official baseline)](https://docs.fd.io/csit/rls1704/report/vpp_performance_tests/packet_throughput_graphs/l2.html)
+
+[FD.io performance report (detailed - official baseline)]
+(https://docs.fd.io/csit/rls1704/report/detailed_test_results/vpp_performance_results/vpp_performance_results_l2.html#ge2p1x520-eth-l2xcbase-ndrpdrdisc)
 
 our architecture: 10ge2p1x520-eth-l2xcbase
 
