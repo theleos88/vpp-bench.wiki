@@ -103,6 +103,9 @@ Sample vpp configuration for cpu and dpdk interfaces :
 cpu { main-core 21 corelist-workers 22 } 
 dpdk { dev 0000:84:00.0 {num-rx-queues 2 num-rx-desc 2048 } dev 0000:84:00.0 {num-rx-queues 2 num-rx-desc 2048 } socket-mem 8192,8192 }
 ```
+**WARNING**: when using the workers, DO NOT use the pthreads, because it does not work.
+
+
 ### Socket-Mem
 * While making sure that the lcores on which vpp is launched and the network interfaces are on the same numa node, it also important to initialize enough memory on the same numa node.
 * In the above sample configuration, main-core, worker core, 2 dpdk interfaces are all on numa node 1. So it is important to specify enough memory on numa 1 in the "socket-mem" parameter.
