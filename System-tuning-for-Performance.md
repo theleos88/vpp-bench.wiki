@@ -6,7 +6,7 @@
 
   * `RTE_SDK="/path/to/dpdk/"`
 
-  * Run the python script `$RTE_SDK/cpu_layout.py` which displays a similar output as below.
+  * Run the python script `$RTE_SDK/usertools/cpu_layout.py` which displays a similar output as below.
 
 cores = [0,1,2,3,4,5,8,9,10,11,12,13] 
 
