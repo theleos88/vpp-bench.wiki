@@ -19,6 +19,11 @@ Then, you can define a personal elog-structure. A typical event definition and a
   };
   struct {u32 vector_size; u64 clock_cycles;} *ed;
   ed = ELOG_DATA (&vm->elog_main, e);
+
+/* if a worker is defined:
+  ed = ELOG_DATA (&vlib_global_main.elog_main, e);
+*/
+
   ed->vector_size = n_rx_packets;
   ed->clock_cycles = clk;
 
