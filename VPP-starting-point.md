@@ -1,4 +1,4 @@
-[Detailed list of the options for startup-conf file](https://wiki.fd.io/view/VPP/Command-line_Arguments)
+[Detailed list of options for startup-conf file](https://wiki.fd.io/view/VPP/Command-line_Arguments)
 
 ## Downloading & Installing
 The following steps explain how to clone and to compile VPP-1704:
