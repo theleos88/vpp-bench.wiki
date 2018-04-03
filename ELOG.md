@@ -1,3 +1,4 @@
+“VPPinfra event logger”. The VPPinfra event logger provides **very lightweight (sub-100ns)**, precisely time-stamped event-logging services. It allows to define a customizable data structure:
 
 * it supports max **20 bytes** of data
 * it can memorize max **131k** events (otherwise it will be overwritten)
