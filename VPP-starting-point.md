@@ -167,3 +167,28 @@ local0
 ```
 
 [VAT - official page](https://wiki.fd.io/view/VPP/How_To_Use_The_API_Trace_Tools)
+
+
+
+
+------------
+
+# Vpp 18.10
+
+Little bug, in our environment:
+
+```
+diff --git a/src/plugins/dpdk/device/init.c b/src/plugins/dpdk/device/init.c
+index ac20edc..07cb994 100755
+--- a/src/plugins/dpdk/device/init.c
++++ b/src/plugins/dpdk/device/init.c
+@@ -112,7 +112,7 @@ dpdk_flag_change (vnet_main_t * vnm, vnet_hw_interface_t * hi, u32 flags)
+   else if (ETHERNET_INTERFACE_FLAG_CONFIG_MTU (flags))
+     {
+       xd->port_conf.rxmode.max_rx_pkt_len = hi->max_packet_bytes;
+-      dpdk_device_setup (xd);
++      //dpdk_device_setup (xd);
+     }
+   return old;
+ }
+```
