@@ -22,7 +22,7 @@ cd $RTE_SDK/usertools
 ./dpdk-setup.sh
 
 ------------------------------------------------------------------------------
- RTE_SDK exported as /home/valerio/vpp1704/vpp/dpdk/dpdk-17.02
+ RTE_SDK exported as /tmp/dpdk/dpdk-17.02
 ------------------------------------------------------------------------------
 ----------------------------------------------------------
  Step 1: Select the DPDK environment to build
