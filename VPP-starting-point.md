@@ -30,7 +30,31 @@ make build-release
 
 
 # First Experiment
-To run vpp:
+It is important to setup the system modifying following variables based on configuration of your system! (`config.sh`)
+
+```
+# Config
+export CONFIG_DIR=$HOME/vpp-bench/scripts
+
+# VPP
+export VPP_ROOT=vpp1704/vpp
+
+
+# Packet generation module
+
+### DPDK
+export RTE_SDK=/usr/local/src/dpdk-17.02
+export RTE_PKTGEN=/usr/local/src/pktgen-dpdk-pktgen-3.1.2
+export RTE_TARGET=x86_64-native-linuxapp-gcc
+
+### MOONGEN
+export MOONGEN_PATH=/usr/local/src/MoonGen/
+```
+at the end export these variables in the system with `source config.sh`
+
+Then, you should take a look to VPP startup: In the startup.conf is stored information used by VPP to configure the framework, take a look to [their documentation: detailed list of options for startup-conf file](https://wiki.fd.io/view/VPP/Command-line_Arguments)
+
+NOW, we are able to run vpp:
 ```bash
 cd $CONFIG_DIR
 source config.sh
